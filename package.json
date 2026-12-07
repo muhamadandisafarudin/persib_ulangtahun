@@ -1,0 +1,14 @@
+{
+  "name": "persib-anniversary-fullstack",
+  "version": "1.0.0",
+  "description": "Web Ulang Tahun Persib Bandung dengan Backend Express dan Database SQLite",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "sqlite3": "^5.1.7"
+  }
+}

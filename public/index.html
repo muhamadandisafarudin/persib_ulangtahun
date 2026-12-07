@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dirgahayu Persib Bandung — 108 Tahun Kejayaan Maung Bandung</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            persib: {
+              blue: '#0038A8',
+              royal: '#0A4DA2',
+              sky: '#2563EB',
+              navy: '#04122B',
+              deep: '#071A3E',
+              gold: '#FACC15',
+              amber: '#EAB308'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .glass-nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="dark bg-persib-navy text-slate-100 font-sans antialiased selection:bg-persib-gold selection:text-persib-navy transition-colors duration-300">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl bg-persib-blue border border-persib-gold/50 px-4 py-3 text-sm font-medium text-white shadow-2xl transition-all">
+    <i data-lucide="sparkles" class="w-5 h-5 text-persib-gold shrink-0"></i>
+    <span id="toast-msg">Aksi berhasil!</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-nav bg-persib-navy/85 dark:bg-persib-navy/85 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <!-- Custom SVG Crest -->
+          <div class="w-10 h-10 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <img src="assets/logo_persib.png" alt="Logo Persib Bandung" class="w-full h-full object-contain" />
+              <path d="M32 4 L56 14 V32 C56 47 45 56 32 60 C19 56 8 47 8 32 V14 Z" fill="#0038A8" stroke="#FACC15" stroke-width="3"/>
+              <path d="M16 24 H48" stroke="#FACC15" stroke-width="2.5"/>
+              <text x="32" y="42" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" font-family="sans-serif"></text>
+              <circle cx="20" cy="15" r="2" fill="#FACC15"/>
+              <circle cx="26" cy="14" r="2" fill="#FACC15"/>
+              <circle cx="32" cy="13" r="2.2" fill="#FACC15"/>
+              <circle cx="38" cy="14" r="2" fill="#FACC15"/>
+              <circle cx="44" cy="15" r="2" fill="#FACC15"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-base font-extrabold tracking-tight text-white">PERSIB <span class="text-persib-gold">108</span></span>
+            <span class="block text-[11px] font-medium text-blue-200/80 -mt-0.5">5 Januari 1919 – 2027</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+          <a href="#beranda" class="text-blue-100 hover:text-persib-gold transition-colors">Beranda</a>
+          <a href="#sejarah" class="text-blue-100 hover:text-persib-gold transition-colors">Sejarah</a>
+          <a href="#skuad" class="text-blue-100 hover:text-persib-gold transition-colors">Pemain &amp; Foto</a>
+          <a href="#trofi" class="text-blue-100 hover:text-persib-gold transition-colors">Trofi</a>
+          <a href="#ucapan" class="text-blue-100 hover:text-persib-gold transition-colors">Ucapan Bobotoh</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="Ganti tema warna" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-persib-gold transition-colors">
+            <i data-lucide="sun" id="theme-icon-sun" class="w-5 h-5"></i>
+            <i data-lucide="moon" id="theme-icon-moon" class="w-5 h-5 hidden"></i>
+          </button>
+          <button id="celebrate-nav-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-persib-gold hover:bg-yellow-300 text-persib-navy font-bold text-xs px-3.5 py-2 shadow-md transition-all active:scale-95">
+            <i data-lucide="party-popper" class="w-4 h-4"></i>
+            <span>Rayakan!</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-persib-deep px-4 py-3 space-y-2 text-sm font-semibold">
+      <a href="#beranda" class="mobile-link block py-2 px-3 rounded-lg hover:bg-white/10 text-blue-100">Beranda</a>
+      <a href="#sejarah" class="mobile-link block py-2 px-3 rounded-lg hover:bg-white/10 text-blue-100">Sejarah</a>
+      <a href="#skuad" class="mobile-link block py-2 px-3 rounded-lg hover:bg-white/10 text-blue-100">Pemain &amp; Foto</a>
+      <a href="#trofi" class="mobile-link block py-2 px-3 rounded-lg hover:bg-white/10 text-blue-100">Trofi</a>
+      <a href="#ucapan" class="mobile-link block py-2 px-3 rounded-lg hover:bg-white/10 text-blue-100">Ucapan Bobotoh</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative overflow-hidden min-h-[85vh] flex items-center">
+    <div class="absolute inset-0 z-0">
+      <img src="assets/stadium-hero.jpg" alt="Atmosfer Stadion Persib Bandung di Malam Hari" class="w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-b from-persib-navy/85 via-persib-navy/75 to-persib-navy"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-persib-blue/40 via-transparent to-persib-navy/60"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full bg-persib-blue/60 border border-persib-gold/40 px-4 py-1.5 text-xs sm:text-sm font-bold text-persib-gold shadow-lg backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-persib-gold animate-ping"></span>
+            <span>HARI JADI RESMI • 5 JANUARI 1919</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]">
+            Dirgahayu <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-white to-persib-gold">Persib Bandung</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-blue-100/90 max-w-2xl leading-relaxed">
+            Dari Bandoeng Inlandsche Voetbal Bond (BIVB) pada 1919 hingga mengukir hattrick juara liga profesional Indonesia. Satu abad lebih kebanggaan Jawa Barat dan jutaan Bobotoh di seluruh dunia.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button id="hero-confetti-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-persib-gold hover:bg-yellow-300 text-persib-navy font-extrabold px-6 py-3.5 text-sm sm:text-base shadow-xl shadow-yellow-500/20 transition-all active:scale-95">
+              <i data-lucide="party-popper" class="w-5 h-5"></i>
+              <span>Tebar Konfeti Biru-Emas</span>
+            </button>
+            <a href="#skuad" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-6 py-3.5 text-sm sm:text-base backdrop-blur-sm transition-all">
+              <i data-lucide="users" class="w-5 h-5 text-blue-300"></i>
+              <span>Lihat Foto Pemain</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Countdown Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-persib-deep/80 border border-white/15 p-6 sm:p-8 shadow-2xl backdrop-blur-md animate-float">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-persib-gold">Menuju HUT ke-108</span>
+              <span class="rounded-full bg-persib-blue/60 px-3 py-1 text-xs font-semibold text-blue-200">5 Januari 2027</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center" id="countdown-grid">
+              <div class="rounded-2xl bg-white/5 border border-white/10 py-3 px-2">
+                <div id="cd-days" class="text-2xl sm:text-3xl font-black text-white">00</div>
+                <div class="text-[11px] font-medium text-blue-200/80 mt-1">Hari</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 py-3 px-2">
+                <div id="cd-hours" class="text-2xl sm:text-3xl font-black text-white">00</div>
+                <div class="text-[11px] font-medium text-blue-200/80 mt-1">Jam</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 py-3 px-2">
+                <div id="cd-mins" class="text-2xl sm:text-3xl font-black text-white">00</div>
+                <div class="text-[11px] font-medium text-blue-200/80 mt-1">Menit</div>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 py-3 px-2">
+                <div id="cd-secs" class="text-2xl sm:text-3xl font-black text-persib-gold">00</div>
+                <div class="text-[11px] font-medium text-blue-200/80 mt-1">Detik</div>
+              </div>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-3 text-center">
+              <div>
+                <div class="text-xl font-black text-persib-gold">1919</div>
+                <div class="text-[11px] text-blue-200/80">Tahun Berdiri</div>
+              </div>
+              <div>
+                <div class="text-xl font-black text-white">5</div>
+                <div class="text-[11px] text-blue-200/80">Gelar Liga Pro</div>
+              </div>
+              <div>
+                <div class="text-xl font-black text-white">40K</div>
+                <div class="text-[11px] text-blue-200/80">Kapasitas GBLA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sejarah & Timeline Interaktif -->
+  <section id="sejarah" class="py-16 sm:py-20 bg-persib-deep/60 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-persib-gold">Jejak Langkah Pangeran Biru</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Sejarah &amp; Tonggak Kejayaan</h2>
+        <p class="text-sm sm:text-base text-blue-200/80 mt-3">Pilih era di bawah ini untuk melihat perjalanan panjang Persib Bandung dari masa kolonial hingga juara bertahan era modern.</p>
+      </div>
+
+      <!-- Era Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8" id="era-tabs"></div>
+
+      <!-- Era Content Card -->
+      <div id="era-detail" class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-br from-persib-blue/30 to-persib-navy border border-white/15 p-6 sm:p-10 shadow-xl">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri Foto Pemain & Skuad -->
+  <section id="skuad" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-persib-gold">Skuad &amp; Ikon Maung Bandung</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Galeri Foto Pemain Persib</h2>
+          <p class="text-sm sm:text-base text-blue-200/80 mt-2">Klik kartu pemain untuk melihat profil lengkap dan memberi apresiasi.</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-blue-300 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="player-search" type="text" placeholder="Cari nama atau nomor..." class="w-full rounded-xl bg-white/10 border border-white/15 pl-10 pr-4 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:ring-2 focus:ring-persib-gold" />
+        </div>
+      </div>
+
+      <!-- Squad Banner Photo -->
+      <div class="mb-10 rounded-3xl overflow-hidden border border-white/15 bg-persib-deep shadow-2xl">
+        <div class="relative aspect-[21/9] sm:aspect-[24/9] w-full overflow-hidden bg-persib-blue/30">
+          <img id="squad-banner-img" src="https://romeltea.com/wp-content/uploads/2026/07/skuad-persib-2026-2027.jpeg" alt="Skuad Persib Bandung Musim 2026/2027" class="w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-persib-navy via-persib-navy/20 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="inline-block rounded-md bg-persib-gold px-2.5 py-0.5 text-[11px] font-extrabold text-persib-navy mb-1.5">MUSIM 2026/2027</span>
+              <h3 class="text-lg sm:text-2xl font-black text-white">Skuad Pangeran Biru — Pelatih Igor Tolić</h3>
+            </div>
+            <span class="text-xs font-medium text-blue-100 bg-persib-navy/70 px-3 py-1.5 rounded-lg border border-white/10">32 Pemain Terdaftar • Pesta Biru</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Position Filter Buttons -->
+      <div class="flex flex-wrap gap-2 mb-8" id="position-filters"></div>
+
+      <!-- Player Grid -->
+      <div id="players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="players-empty" class="hidden text-center py-12 rounded-2xl bg-white/5 border border-white/10">
+        <i data-lucide="user-x" class="w-10 h-10 text-blue-300 mx-auto mb-3"></i>
+        <p class="text-base font-semibold text-white">Pemain tidak ditemukan</p>
+        <p class="text-sm text-blue-200/70 mt-1">Coba ubah kata kunci pencarian atau filter posisi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lemari Trofi -->
+  <section id="trofi" class="py-16 sm:py-20 bg-persib-deep/60 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-persib-gold">Koleksi Juara</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Lemari Trofi Maung Bandung</h2>
+        <p class="text-sm sm:text-base text-blue-200/80 mt-3">Lima gelar liga profesional sejak 1994/95—termasuk hattrick juara beruntun—ditambah deretan gelar era Perserikatan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="trophy-grid"></div>
+    </div>
+  </section>
+
+  <!-- Dinding Ucapan Bobotoh -->
+  <section id="ucapan" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-persib-gold">Suara Bobotoh</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Kirim Ucapan Ulang Tahun</h2>
+          <p class="text-sm sm:text-base text-blue-200/80 mt-3 mb-6">Tuliskan doa, harapan, dan dukunganmu untuk Persib Bandung agar terus berjaya di kancah nasional maupun Asia.</p>
+
+          <form id="wish-form" class="space-y-4 rounded-3xl bg-white/5 border border-white/15 p-6 shadow-xl">
+            <div>
+              <label for="wish-name" class="block text-xs font-bold uppercase tracking-wider text-blue-200 mb-1.5">Nama Bobotoh</label>
+              <input id="wish-name" type="text" required maxlength="40" placeholder=" " class="w-full rounded-xl bg-persib-navy/70 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-persib-gold" />
+            </div>
+            <div>
+              <label for="wish-city" class="block text-xs font-bold uppercase tracking-wider text-blue-200 mb-1.5">Asal Daerah</label>
+              <input id="wish-city" type="text" required maxlength="40" placeholder=" " class="w-full rounded-xl bg-persib-navy/70 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-persib-gold" />
+            </div>
+            <div>
+              <label for="wish-message" class="block text-xs font-bold uppercase tracking-wider text-blue-200 mb-1.5">Ucapan &amp; Doa</label>
+              <textarea id="wish-message" rows="3" required maxlength="240" placeholder=" " class="w-full rounded-xl bg-persib-navy/70 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-persib-gold resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-persib-gold hover:bg-yellow-300 text-persib-navy font-extrabold py-3 px-5 text-sm shadow-lg transition-all active:scale-95">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Kirim Ucapan</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white">Dinding Ucapan (<span id="wish-count">0</span>)</h3>
+            <span class="text-xs text-blue-200/70">Klik hati untuk menyukai ucapan</span>
+          </div>
+          <div id="wishes-list" class="space-y-4 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-persib-deep py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-blue-200/75">
+      <div class="flex items-center gap-2 font-bold text-white">
+        <span class="w-2.5 h-2.5 rounded-full bg-persib-gold"></span>
+        <span>PERSIB BANDUNG • 1919 – 2027</span>
+      </div>
+      <p class="text-center sm:text-right">Stadion Gelora Bandung Lautan Api • Biru di Hati, Juara di Lapangan</p>
+    </div>
+  </footer>
+
+  <!-- Player Detail Modal -->
+  <div id="player-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-player-name">
+    <div class="relative w-full max-w-lg rounded-3xl bg-persib-deep border border-white/20 overflow-hidden shadow-2xl">
+      <button id="modal-close-btn" type="button" aria-label="Tutup detail pemain" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="aspect-[16/10] w-full bg-persib-blue/40 overflow-hidden relative">
+        <img id="modal-player-img" src="" alt="" class="w-full h-full object-cover object-top" />
+        <div class="absolute inset-0 bg-gradient-to-t from-persib-deep via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 left-5 flex items-center gap-2">
+          <span id="modal-player-number" class="rounded-lg bg-persib-gold text-persib-navy font-black text-lg px-3 py-1 shadow"></span>
+          <span id="modal-player-pos" class="rounded-lg bg-persib-blue/90 text-white font-bold text-xs px-3 py-1.5"></span>
+        </div>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="modal-player-name" class="text-2xl font-black text-white"></h3>
+          <p id="modal-player-role" class="text-sm font-semibold text-persib-gold mt-0.5"></p>
+        </div>
+        <p id="modal-player-bio" class="text-sm text-blue-100/90 leading-relaxed"></p>
+        <div class="pt-2 flex items-center justify-between border-t border-white/10">
+          <div class="text-xs text-blue-200/80">
+            Apresiasi Bobotoh: <span id="modal-player-claps" class="font-bold text-persib-gold">0</span>
+          </div>
+          <button id="modal-clap-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-persib-blue hover:bg-persib-sky text-white font-bold text-sm px-4 py-2.5 transition-all active:scale-95">
+            <i data-lucide="heart" class="w-4 h-4 text-persib-gold"></i>
+            <span>Beri Apresiasi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- DATA TERVERIFIKASI ---
+    const PLAYERS = [
+      {
+        id: 'marc-klok',
+        name: 'Marc Klok',
+        number: 23,
+        position: 'Gelandang',
+        role: 'Kapten & Jenderal Lini Tengah',
+        photo: 'https://assets.ileague.id/uploads/images/news/-Harapan-Marc-Klok-untuk-Jersey-Terbaru-Persib-1754453685.jpeg',
+        bio: 'Pemimpin di lapangan sekaligus motor penggerak lini tengah Persib Bandung. Membawa Maung Bandung meraih gelar juara beruntun dan tampil konsisten di level Asia.',
+        claps: 108
+      },
+      {
+        id: 'thom-haye',
+        name: 'Thom Haye',
+        number: 33,
+        position: 'Gelandang',
+        role: 'Pengatur Serangan & Visi Bermain',
+        photo: 'https://assets.ileague.id/uploads/images/news/Kesan-Thom-Haye-Debut-di-BRI-Super-League-Bareng-Persib-1757862929.jpeg',
+        bio: 'Gelandang Timnas Indonesia yang dikenal dengan akurasi umpan jarak jauh dan ketenangan mengatur tempo permainan Persib di kompetisi domestik maupun Asia.',
+        claps: 95
+      },
+      {
+        id: 'beckham-putra',
+        name: 'Beckham Putra Nugraha',
+        number: 7,
+        position: 'Gelandang',
+        role: 'Bintang Muda Kebanggaan Jawa Barat',
+        photo: 'https://assets.ileague.id/uploads/images/news/Persib-Siap-Berlaga--Beckham-Putra-Buta-Kekuatan-Semen-Padang-1754472918.jpeg',
+        bio: 'Produk binaan asli Bandung yang memikat Bobotoh dengan kreativitas, kelincahan, serta gol-gol krusial termasuk di partai final Championship Series 2023/2024.',
+        claps: 120
+      },
+      {
+        id: 'teja-paku-alam',
+        name: 'Teja Paku Alam',
+        number: 14,
+        position: 'Penjaga Gawang',
+        role: 'Tembok Terakhir Pangeran Biru',
+        photo: 'https://assets.ileague.id/uploads/images/news/Teja-Paku-Alam-Catat-Clean-Sheet-Terbanyak-BRI-Super-League-2025-26--1770024561.jpeg',
+        bio: 'Penjaga gawang andalan Persib dengan refleks tajam dan catatan clean sheet gemilang sepanjang musim juara.',
+        claps: 88
+      },
+      {
+        id: 'sandy-walsh',
+        name: 'Sandy Walsh',
+        number: 6,
+        position: 'Pemain Belakang',
+        role: 'Bek Serba Bisa Timnas Indonesia',
+        photo: 'https://adt-persib-app-production.s3.ap-southeast-1.amazonaws.com/walsh_21507c9675.jpg',
+        bio: 'Rekrutan bintang di lini pertahanan musim 2026/2027 yang membawa pengalaman internasional dan fleksibilitas bermain sebagai bek kanan maupun bek tengah.',
+        claps: 92
+      },
+      {
+        id: 'ciro-alves',
+        name: 'Ciro Alves',
+        number: 77,
+        position: 'Legenda',
+        role: 'Ikon Penyerang Era Back-to-Back Juara',
+        photo: 'https://assets.ileague.id/uploads/images/news/Ciro-Alves-dan-Pengorbanan-untuk-Persib-Catat-Statistik-Apik-1714795159.JPG',
+        bio: 'Penyerang sayap eksplosif yang mencatatkan statistik impresif dan menjadi salah satu pilar utama kebangkitan Persib meraih gelar juara Liga 1 2023/24 & 2024/25.',
+        claps: 114
+      },
+      {
+        id: 'david-da-silva',
+        name: 'David da Silva',
+        number: 19,
+        position: 'Legenda',
+        role: 'Mesin Gol 100+ Gol Era Modern',
+        photo: 'https://assets.ileague.id/uploads/images/news/David-da-Silva-Cetak-Gol-ke-100-1734162073.jpg',
+        bio: 'Top skor Liga 1 2023/2024 (31 gol) yang menorehkan sejarah sebagai penyerang tersubur dengan lebih dari 100 gol di kasta tertinggi sepak bola Indonesia.',
+        claps: 130
+      }
+    ];
+
+    const ERAS = [
+      {
+        id: '1919',
+        year: '1919',
+        title: 'Kelahiran BIVB (5 Januari 1919)',
+        subtitle: 'Akar Sejarah & Hari Jadi Resmi Persib',
+        desc: 'Berdasarkan riset sejarah tim peneliti FIB Unpad yang diumumkan resmi pada 17 Desember 2023, Persib lahir pada 5 Januari 1919 dengan nama Bandoeng Inlandsche Voetbal Bond (BIVB)—menegaskan peran historisnya sebelum berdirinya PSSI.'
+      },
+      {
+        id: '1930',
+        year: '1930',
+        title: 'Pendiri PSSI (19 April 1930)',
+        subtitle: 'Salah Satu Dari 7 Perserikatan Pendiri',
+        desc: 'BIVB menjadi salah satu dari tujuh bond/perserikatan yang membidani lahirnya Persatuan Sepak Bola Seluruh Indonesia (PSSI) pada 19 April 1930, lalu berfusi menjadi Persib Bandung.'
+      },
+      {
+        id: '1937-1994',
+        year: '1937–1994',
+        title: 'Kejayaan Era Perserikatan',
+        subtitle: 'Dominasi Klasik Sepak Bola Nasional',
+        desc: 'Persib menjuarai kompetisi Perserikatan pada tahun 1937, 1959–1961, 1985/1986, 1989/1990, dan 1993/1994 bersama pelatih legendaris Indra M. Tohir (Abah Tohir).'
+      },
+      {
+        id: '1995-2014',
+        year: '1994 & 2014',
+        title: 'Juara Liga Indonesia I & ISL 2014',
+        subtitle: 'Menembus Era Sepak Bola Profesional',
+        desc: 'Persib langsung meraih gelar juara pada edisi perdana Liga Indonesia 1994/1995 lewat gol Sutiono Lamso, lalu mengakhiri penantian dua dekade dengan menjuarai Indonesia Super League (ISL) 2014.'
+      },
+      {
+        id: '2023-2026',
+        year: '2023–2026',
+        title: 'Hattrick Juara Era Modern',
+        subtitle: 'Liga 1 2023/24, 2024/25 & Super League 2025/26',
+        desc: 'Di bawah era kejayaan modern, Persib mencetak sejarah sebagai klub pertama yang meraih tiga gelar liga profesional secara beruntun (hattrick) dan menatap musim 2026/27 bersama pelatih Igor Tolić.'
+      }
+    ];
+
+    const TROPHIES = [
+      { year: '1994/1995', title: 'Liga Indonesia I', note: 'Gelar perdana era profesional (gol tunggal Sutiono Lamso).' },
+      { year: '2014', title: 'Indonesia Super League', note: 'Menang adu penalti dramatis atas Persipura Jayapura di final.' },
+      { year: '2023/2024', title: 'BRI Liga 1', note: 'Juara Championship Series dengan agregat 6-1 atas Madura United.' },
+      { year: '2024/2025', title: 'BRI Liga 1 (Back-to-Back)', note: 'Mengunci gelar juara kompetisi penuh sejak pekan ke-31.' },
+      { year: '2025/2026', title: 'Liga Super Indonesia (Hattrick)', note: 'Gelar liga profesional ke-5 sekaligus hattrick beruntun pertama.' },
+      { year: '1937–1994', title: 'Era Perserikatan', note: 'Meraih gelar juara nasional pada 1937, 1959/61, 1986, 1989/90 & 1993/94.' }
+    ];
+
+    const DEFAULT_WISHES = [
+      { id: 'w1', name: 'Kang Dedi', city: 'Bandung', message: 'Wilujeng tepang taun ka-108 Persib Bandung! Terus bawa harum nama Jawa Barat di Liga Super dan Asia!', likes: 24 },
+      { id: 'w2', name: 'Teh Rina', city: 'Cianjur', message: 'Dari Cianjur selalu setia mendukung Pangeran Biru. Jaya terus Maung Bandung!', likes: 18 },
+      { id: 'w3', name: 'Mang Ujang', city: 'Garut', message: 'Bangga melihat perjalanan dari 1919 sampai hattrick juara. Biru di hati selamanya!', likes: 15 }
+    ];
+
+    // --- STATE ---
+    let state = {
+      activeEra: '1919',
+      activePos: 'Semua',
+      searchQuery: '',
+      selectedPlayerId: null,
+      players: PLAYERS.map(p => ({ ...p })),
+      wishes: []
+    };
+
+    // --- HELPERS ---
+    function makePlayerFallbackSvg(name, number) {
+      const initials = name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0A4DA2"/>
+            <stop offset="100%" stop-color="#04122B"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="200" cy="135" r="70" fill="#0038A8" stroke="#FACC15" stroke-width="4"/>
+        <text x="200" y="150" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="44" font-weight="900">#${number}</text>
+        <text x="200" y="245" text-anchor="middle" fill="#FACC15" font-family="sans-serif" font-size="22" font-weight="700">${initials} • PERSIB</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function firePersibConfetti() {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: 90,
+        spread: 75,
+        origin: { y: 0.65 },
+        colors: ['#0038A8', '#2563EB', '#FFFFFF', '#FACC15']
+      });
+    }
+
+    async function loadWishes() {
+      try {
+        const res = await fetch('/api/wishes');
+        if (res.ok) {
+          state.wishes = await res.json();
+          renderWishes();
+          return;
+        }
+      } catch (e) {}
+      try {
+        const saved = localStorage.getItem('persib_108_wishes');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.wishes = parsed;
+            renderWishes();
+            return;
+          }
+        }
+      } catch (e) {}
+      state.wishes = DEFAULT_WISHES.map(w => ({ ...w }));
+      renderWishes();
+    }
+
+    async function loadClaps() {
+      try {
+        const res = await fetch('/api/claps');
+        if (res.ok) {
+          const map = await res.json();
+          state.players.forEach(p => {
+            if (typeof map[p.id] === 'number') p.claps = map[p.id];
+          });
+          renderPlayers();
+        }
+      } catch (e) {}
+    }
+
+    function saveWishes() {
+      try {
+        localStorage.setItem('persib_108_wishes', JSON.stringify(state.wishes));
+      } catch (e) {}
+    }
+
+    // --- COUNTDOWN ---
+    function updateCountdown() {
+      const target = new Date('2027-01-05T00:00:00+07:00').getTime();
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // --- RENDERERS ---
+    function renderEras() {
+      const tabsEl = document.getElementById('era-tabs');
+      const detailEl = document.getElementById('era-detail');
+      tabsEl.innerHTML = ERAS.map(era => {
+        const active = era.id === state.activeEra;
+        return `<button type="button" data-era="${era.id}" class="era-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+          active
+            ? 'bg-persib-gold text-persib-navy shadow-lg'
+            : 'bg-white/10 text-blue-100 hover:bg-white/20'
+        }">${era.year}</button>`;
+      }).join('');
+
+      const current = ERAS.find(e => e.id === state.activeEra) || ERAS[0];
+      detailEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-persib-gold">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>ERA ${current.year}</span>
+          </span>
+          <span class="text-xs font-semibold text-blue-200/80 bg-white/10 px-3 py-1 rounded-full w-fit">${current.subtitle}</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-black text-white mb-3">${current.title}</h3>
+        <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed">${current.desc}</p>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderFilters() {
+      const positions = ['Semua', 'Penjaga Gawang', 'Pemain Belakang', 'Gelandang', 'Legenda'];
+      const container = document.getElementById('position-filters');
+      container.innerHTML = positions.map(pos => {
+        const active = state.activePos === pos;
+        return `<button type="button" data-pos="${pos}" class="pos-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+          active
+            ? 'bg-persib-blue text-white border border-persib-gold/60 shadow-md'
+            : 'bg-white/10 text-blue-100 hover:bg-white/20 border border-transparent'
+        }">${pos}</button>`;
+      }).join('');
+    }
+
+    function renderPlayers() {
+      const grid = document.getElementById('players-grid');
+      const empty = document.getElementById('players-empty');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.players.filter(p => {
+        const matchPos = state.activePos === 'Semua' || p.position === state.activePos;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || String(p.number).includes(q) || p.role.toLowerCase().includes(q);
+        return matchPos && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => `
+        <article data-player-id="${p.id}" class="player-card cursor-pointer group rounded-3xl bg-persib-deep/90 border border-white/15 overflow-hidden shadow-xl card-hover flex flex-col">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-persib-blue/40">
+            <img src="${p.photo}" alt="Foto ${p.name} - Persib Bandung" loading="lazy" data-fallback-name="${p.name}" data-fallback-num="${p.number}" class="player-img w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-persib-deep via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 rounded-lg bg-persib-gold text-persib-navy font-black text-sm px-2.5 py-1 shadow">#${p.number}</span>
+            <span class="absolute top-3 right-3 rounded-lg bg-persib-navy/80 backdrop-blur-sm border border-white/15 text-blue-100 font-semibold text-[11px] px-2.5 py-1">${p.position}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-extrabold text-white group-hover:text-persib-gold transition-colors">${p.name}</h3>
+              <p class="text-xs font-medium text-blue-200/80 mt-1">${p.role}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="inline-flex items-center gap-1 text-persib-gold font-bold">
+                <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                <span>${p.claps}</span>
+              </span>
+              <span class="text-blue-300 font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Profil &rarr;</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.player-img').forEach(img => {
+        img.addEventListener('error', function onImgErr() {
+          this.removeEventListener('error', onImgErr);
+          this.src = makePlayerFallbackSvg(this.dataset.fallbackName, this.dataset.fallbackNum);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderTrophies() {
+      const grid = document.getElementById('trophy-grid');
+      grid.innerHTML = TROPHIES.map(t => `
+        <div class="rounded-3xl bg-white/5 border border-white/15 p-6 card-hover flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-persib-gold/15 border border-persib-gold/40 flex items-center justify-center text-persib-gold mb-4">
+              <i data-lucide="trophy" class="w-6 h-6"></i>
+            </div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-persib-gold">${t.year}</span>
+            <h3 class="text-xl font-black text-white mt-1">${t.title}</h3>
+            <p class="text-sm text-blue-200/80 mt-2 leading-relaxed">${t.note}</p>
+          </div>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderWishes() {
+      const list = document.getElementById('wishes-list');
+      const countEl = document.getElementById('wish-count');
+      countEl.textContent = String(state.wishes.length);
+
+      list.innerHTML = state.wishes.map(w => `
+        <div class="rounded-2xl bg-white/5 border border-white/15 p-5 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-extrabold text-white">${escapeHtml(w.name)}</h4>
+              <span class="text-xs text-blue-300/80">${escapeHtml(w.city)}</span>
+            </div>
+            <button type="button" data-like-id="${w.id}" class="like-wish-btn inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-persib-blue px-2.5 py-1.5 text-xs font-bold text-persib-gold transition-colors">
+              <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+              <span>${w.likes}</span>
+            </button>
+          </div>
+          <p class="text-sm text-blue-100/90 leading-relaxed">${escapeHtml(w.message)}</p>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openPlayerModal(playerId) {
+      const p = state.players.find(item => item.id === playerId);
+      if (!p) return;
+      state.selectedPlayerId = p.id;
+      const modal = document.getElementById('player-modal');
+      const img = document.getElementById('modal-player-img');
+      img.src = p.photo;
+      img.alt = 'Foto ' + p.name;
+      img.onerror = () => { img.src = makePlayerFallbackSvg(p.name, p.number); };
+      document.getElementById('modal-player-number').textContent = '#' + p.number;
+      document.getElementById('modal-player-pos').textContent = p.position;
+      document.getElementById('modal-player-name').textContent = p.name;
+      document.getElementById('modal-player-role').textContent = p.role;
+      document.getElementById('modal-player-bio').textContent = p.bio;
+      document.getElementById('modal-player-claps').textContent = String(p.claps);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePlayerModal() {
+      const modal = document.getElementById('player-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.selectedPlayerId = null;
+    }
+
+    // --- THEME TOGGLE ---
+    function applyLightMode(isLight) {
+      const body = document.body;
+      const sun = document.getElementById('theme-icon-sun');
+      const moon = document.getElementById('theme-icon-moon');
+      if (isLight) {
+        body.classList.remove('dark', 'bg-persib-navy', 'text-slate-100');
+        body.classList.add('bg-slate-900', 'text-white');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+      } else {
+        body.classList.add('dark', 'bg-persib-navy', 'text-slate-100');
+        body.classList.remove('bg-slate-900', 'text-white');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+      }
+    }
+
+    // --- INIT & EVENTS ---
+    window.addEventListener('DOMContentLoaded', () => {
+      loadWishes();
+      loadClaps();
+      renderEras();
+      renderFilters();
+      renderPlayers();
+      renderTrophies();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Squad banner fallback
+      const squadImg = document.getElementById('squad-banner-img');
+      squadImg.addEventListener('error', function onSquadErr() {
+        this.removeEventListener('error', onSquadErr);
+        this.src = makePlayerFallbackSvg('PERSIB SKUAD', '26');
+      });
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Theme toggle
+      let isLightMode = false;
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        isLightMode = !isLightMode;
+        applyLightMode(isLightMode);
+        showToast(isLightMode ? 'Tema Midnight Slate aktif' : 'Tema Royal Navy Persib aktif');
+      });
+
+      // Confetti buttons
+      document.getElementById('hero-confetti-btn').addEventListener('click', () => {
+        firePersibConfetti();
+        showToast('Wilujeng Tepang Taun Persib Bandung!');
+      });
+      document.getElementById('celebrate-nav-btn').addEventListener('click', () => {
+        firePersibConfetti();
+        showToast('Hidup Persib! Maung Bandung Juara!');
+      });
+
+      // Era tabs delegation
+      document.getElementById('era-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.era-btn');
+        if (!btn) return;
+        state.activeEra = btn.dataset.era;
+        renderEras();
+      });
+
+      // Position filter delegation
+      document.getElementById('position-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pos-btn');
+        if (!btn) return;
+        state.activePos = btn.dataset.pos;
+        renderFilters();
+        renderPlayers();
+      });
+
+      // Player search
+      document.getElementById('player-search').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderPlayers();
+      });
+
+      // Player card click delegation
+      document.getElementById('players-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('.player-card');
+        if (!card) return;
+        openPlayerModal(card.dataset.playerId);
+      });
+
+      // Modal events
+      document.getElementById('modal-close-btn').addEventListener('click', closePlayerModal);
+      document.getElementById('player-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'player-modal') closePlayerModal();
+      });
+      document.getElementById('modal-clap-btn').addEventListener('click', async () => {
+        if (!state.selectedPlayerId) return;
+        const p = state.players.find(item => item.id === state.selectedPlayerId);
+        if (!p) return;
+        try {
+          const res = await fetch(`/api/players/${p.id}/clap`, { method: 'POST' });
+          if (res.ok) {
+            const updated = await res.json();
+            p.claps = updated.claps;
+          } else {
+            p.claps += 1;
+          }
+        } catch (e) {
+          p.claps += 1;
+        }
+        document.getElementById('modal-player-claps').textContent = String(p.claps);
+        renderPlayers();
+        showToast(`Apresiasi tersimpan untuk ${p.name}!`);
+      });
+
+      // Wish form
+      document.getElementById('wish-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('wish-name');
+        const cityEl = document.getElementById('wish-city');
+        const msgEl = document.getElementById('wish-message');
+        const name = nameEl.value.trim();
+        const city = cityEl.value.trim();
+        const message = msgEl.value.trim();
+        if (!name || !city || !message) return;
+
+        let created = null;
+        try {
+          const res = await fetch('/api/wishes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, city, message })
+          });
+          if (res.ok) created = await res.json();
+        } catch (err) {}
+
+        state.wishes.unshift(created || {
+          id: 'w_' + Date.now(),
+          name,
+          city,
+          message,
+          likes: 1
+        });
+        saveWishes();
+        renderWishes();
+        nameEl.value = '';
+        cityEl.value = '';
+        msgEl.value = '';
+        firePersibConfetti();
+        showToast('Ucapan ulang tahunmu berhasil ditambahkan!');
+      });
+
+      // Like wish delegation
+      document.getElementById('wishes-list').addEventListener('click', async (e) => {
+        const btn = e.target.closest('.like-wish-btn');
+        if (!btn) return;
+        const wish = state.wishes.find(w => String(w.id) === String(btn.dataset.likeId));
+        if (!wish) return;
+        try {
+          const res = await fetch(`/api/wishes/${wish.id}/like`, { method: 'POST' });
+          if (res.ok) {
+            const updated = await res.json();
+            wish.likes = updated.likes;
+          } else {
+            wish.likes += 1;
+          }
+        } catch (err) {
+          wish.likes += 1;
+        }
+        saveWishes();
+        renderWishes();
+      });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+  <!-- Pemutar Musik Latar -->
+<audio id="bg-music" autoplay loop preload="auto">
+  <source src="assets/lagu_persib.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- <button id="music-toggle" type="button" aria-label="Putar atau jeda musik"
+  class="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full bg-persib-blue/90 hover:bg-persib-sky border border-persib-gold/60 px-4 py-2.5 text-xs font-bold text-white shadow-2xl backdrop-blur-md transition-all active:scale-95">
+  <span id="music-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+  <span id="music-label">Putar Musik</span>
+</button> -->
+
+<script>
+  (function () {
+    const audio = document.getElementById('bg-music');
+    const btn = document.getElementById('music-toggle');
+    const label = document.getElementById('music-label');
+    const dot = document.getElementById('music-dot');
+    if (!audio || !btn) return;
+
+    audio.volume = 0.4; // Volume 40% agar tidak terlalu keras
+    let isPlaying = false;
+
+    // function updateUI(playing) {
+    //   isPlaying = playing;
+    //   label.textContent = playing ? 'Musik Aktif' : 'Putar Musik';
+    //   dot.className = playing
+    //     ? 'w-2.5 h-2.5 rounded-full bg-persib-gold animate-ping'
+    //     : 'w-2.5 h-2.5 rounded-full bg-slate-300';
+    // }
+
+    function tryPlay() {
+      audio.play().then(() => updateUI(true)).catch(() => updateUI(false));
+    }
+
+    // Coba putar saat halaman dibuka, atau saat klik pertama pengunjung
+    window.addEventListener('load', tryPlay);
+    document.addEventListener('click', function firstTap() {
+      if (!isPlaying) tryPlay();
+      document.removeEventListener('click', firstTap);
+    }, { once: true });
+
+    // Tombol kontrol manual Putar / Jeda
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        audio.pause();
+        updateUI(false);
+      } else {
+        tryPlay();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
