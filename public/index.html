@@ -953,11 +953,11 @@
   <source src="assets/lagu_persib.mp3" type="audio/mpeg" />
 </audio>
 
-<!-- <button id="music-toggle" type="button" aria-label="Putar atau jeda musik"
+<button id="music-toggle" type="button" aria-label="Putar atau jeda musik"
   class="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full bg-persib-blue/90 hover:bg-persib-sky border border-persib-gold/60 px-4 py-2.5 text-xs font-bold text-white shadow-2xl backdrop-blur-md transition-all active:scale-95">
   <span id="music-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
   <span id="music-label">Putar Musik</span>
-</button> -->
+</button>
 
 <script>
   (function () {
@@ -970,13 +970,13 @@
     audio.volume = 0.4; // Volume 40% agar tidak terlalu keras
     let isPlaying = false;
 
-    // function updateUI(playing) {
-    //   isPlaying = playing;
-    //   label.textContent = playing ? 'Musik Aktif' : 'Putar Musik';
-    //   dot.className = playing
-    //     ? 'w-2.5 h-2.5 rounded-full bg-persib-gold animate-ping'
-    //     : 'w-2.5 h-2.5 rounded-full bg-slate-300';
-    // }
+    function updateUI(playing) {
+      isPlaying = playing;
+      label.textContent = playing ? 'Musik Aktif' : 'Putar Musik';
+      dot.className = playing
+        ? 'w-2.5 h-2.5 rounded-full bg-persib-gold animate-ping'
+        : 'w-2.5 h-2.5 rounded-full bg-slate-300';
+    }
 
     function tryPlay() {
       audio.play().then(() => updateUI(true)).catch(() => updateUI(false));
